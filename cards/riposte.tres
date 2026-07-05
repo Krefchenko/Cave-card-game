@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/CardData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/icon_riposte.svg" id="2_art"]
+
+[resource]
+script = ExtResource("1_script")
+id = "riposte"
+title = "Riposte"
+cost = 1
+kind = 0
+description = "Gain 4 Block.\nDeal 4 damage."
+art = ExtResource("2_art")
+effects = [{
+"amount": 4,
+"type": "block"
+}, {
+"amount": 4,
+"type": "damage"
+}]

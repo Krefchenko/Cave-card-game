@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="260" viewBox="0 0 300 260">
+  <!-- Temporary placeholder dragon. Replace with your own art. -->
+  <ellipse cx="150" cy="242" rx="110" ry="14" fill="#000" opacity="0.35"/>
+  <!-- wings -->
+  <path d="M120 120 L30 40 L70 118 L20 90 L78 140 Z" fill="#5e2430"/>
+  <path d="M180 120 L270 40 L230 118 L280 90 L222 140 Z" fill="#5e2430"/>
+  <!-- tail -->
+  <path d="M150 200 Q60 210 40 168 Q70 184 96 176 Q120 170 132 184 Z" fill="#7e3140"/>
+  <path d="M40 168 L18 150 L44 154 Z" fill="#a53f47"/>
+  <!-- body -->
+  <ellipse cx="152" cy="182" rx="66" ry="52" fill="#8f3a4a"/>
+  <ellipse cx="152" cy="196" rx="40" ry="34" fill="#d9a05f"/>
+  <!-- neck + head -->
+  <path d="M170 150 Q186 96 168 66 L216 84 Q228 96 224 112 Q210 140 196 156 Z" fill="#8f3a4a"/>
+  <path d="M160 60 Q192 40 226 62 Q246 76 240 92 L196 96 Q170 88 160 60 Z" fill="#a34554"/>
+  <!-- snout + eye -->
+  <path d="M226 62 L262 74 L240 92 Z" fill="#a34554"/>
+  <circle cx="212" cy="70" r="7" fill="#ffd23e"/>
+  <circle cx="214" cy="70" r="3" fill="#1c1016"/>
+  <!-- horns -->
+  <path d="M176 52 L162 22 L190 44 Z" fill="#e8d9b0"/>
+  <path d="M198 46 L196 14 L216 42 Z" fill="#e8d9b0"/>
+  <!-- fire breath -->
+  <path d="M258 80 Q282 74 292 86 Q278 88 272 96 Q262 92 258 80 Z" fill="#f59e2e"/>
+  <!-- legs -->
+  <rect x="112" y="216" width="22" height="26" rx="9" fill="#7e3140"/>
+  <rect x="170" y="216" width="22" height="26" rx="9" fill="#7e3140"/>
+</svg>

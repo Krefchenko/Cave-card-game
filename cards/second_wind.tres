@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/CardData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/icon_heart.svg" id="2_art"]
+
+[resource]
+script = ExtResource("1_script")
+id = "second_wind"
+title = "Second Wind"
+cost = 1
+kind = 1
+description = "Heal 5 HP."
+art = ExtResource("2_art")
+effects = [{
+"amount": 5,
+"type": "heal"
+}]

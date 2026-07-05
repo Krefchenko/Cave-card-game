@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" viewBox="0 0 200 240">
+  <!-- Temporary placeholder hero. Replace with your own art. -->
+  <ellipse cx="100" cy="222" rx="62" ry="12" fill="#000" opacity="0.35"/>
+  <!-- sword -->
+  <rect x="152" y="60" width="10" height="110" rx="4" fill="#b9c2cf"/>
+  <rect x="139" y="160" width="36" height="10" rx="4" fill="#8a6d3b"/>
+  <rect x="151" y="168" width="12" height="26" rx="5" fill="#5d4a28"/>
+  <!-- body -->
+  <path d="M70 110 Q100 96 130 110 L126 200 Q100 212 74 200 Z" fill="#5d6d84"/>
+  <rect x="66" y="128" width="68" height="14" rx="6" fill="#435062"/>
+  <!-- shield -->
+  <path d="M28 118 L64 118 L64 168 Q46 186 28 168 Z" fill="#7a5230"/>
+  <path d="M34 124 L58 124 L58 164 Q46 176 34 164 Z" fill="#9c6b3f"/>
+  <!-- helmet -->
+  <path d="M74 56 Q74 30 100 30 Q126 30 126 56 L126 92 L74 92 Z" fill="#8f9bab"/>
+  <rect x="74" y="62" width="52" height="10" fill="#2c3440"/>
+  <path d="M96 30 Q100 8 118 12 Q112 26 104 32 Z" fill="#c14b4b"/>
+  <!-- legs -->
+  <rect x="80" y="200" width="16" height="26" rx="6" fill="#435062"/>
+  <rect x="104" y="200" width="16" height="26" rx="6" fill="#435062"/>
+</svg>

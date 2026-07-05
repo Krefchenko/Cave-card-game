@@ -1,0 +1,291 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/Battle.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/knight.svg" id="2_knight"]
+[ext_resource type="Texture2D" path="res://art/dragon.svg" id="3_dragon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.1, 0.1, 0.12, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_player"]
+bg_color = Color(0.3, 0.75, 0.35, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_dragon"]
+bg_color = Color(0.85, 0.25, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay"]
+bg_color = Color(0.12, 0.11, 0.16, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Battle" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.07, 0.11, 1)
+
+[node name="Layout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+
+[node name="AttemptLabel" type="Label" parent="Layout/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "Attempt 1"
+
+[node name="TopSpacer" type="Control" parent="Layout/VBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TurnLabel" type="Label" parent="Layout/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "Turn 1"
+
+[node name="Arena" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="PlayerSide" type="VBoxContainer" parent="Layout/VBox/Arena"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="PlayerName" type="Label" parent="Layout/VBox/Arena/PlayerSide"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "You"
+horizontal_alignment = 1
+
+[node name="PlayerArt" type="TextureRect" parent="Layout/VBox/Arena/PlayerSide"]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+texture = ExtResource("2_knight")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerHPBar" type="ProgressBar" parent="Layout/VBox/Arena/PlayerSide"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_player")
+max_value = 40.0
+value = 40.0
+show_percentage = false
+
+[node name="PlayerHPLabel" type="Label" parent="Layout/VBox/Arena/PlayerSide"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HP 40 / 40"
+horizontal_alignment = 1
+
+[node name="PlayerBlockLabel" type="Label" parent="Layout/VBox/Arena/PlayerSide"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.75, 1, 1)
+text = "Block: 0"
+horizontal_alignment = 1
+
+[node name="PlayerStatusLabel" type="Label" parent="Layout/VBox/Arena/PlayerSide"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.7, 0.4, 1)
+text = ""
+horizontal_alignment = 1
+
+[node name="MidSpacer" type="Control" parent="Layout/VBox/Arena"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DragonSide" type="VBoxContainer" parent="Layout/VBox/Arena"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="IntentLabel" type="Label" parent="Layout/VBox/Arena/DragonSide"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.3, 1)
+theme_override_font_sizes/font_size = 19
+text = "Intent: Claw (12 damage)"
+horizontal_alignment = 1
+
+[node name="DragonArt" type="TextureRect" parent="Layout/VBox/Arena/DragonSide"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+texture = ExtResource("3_dragon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DragonHPBar" type="ProgressBar" parent="Layout/VBox/Arena/DragonSide"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_dragon")
+max_value = 90.0
+value = 90.0
+show_percentage = false
+
+[node name="DragonHPLabel" type="Label" parent="Layout/VBox/Arena/DragonSide"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HP 90 / 90"
+horizontal_alignment = 1
+
+[node name="DragonStatusLabel" type="Label" parent="Layout/VBox/Arena/DragonSide"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.7, 0.4, 1)
+text = ""
+horizontal_alignment = 1
+
+[node name="BottomBar" type="HBoxContainer" parent="Layout/VBox"]
+custom_minimum_size = Vector2(0, 230)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EnergySide" type="VBoxContainer" parent="Layout/VBox/BottomBar"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="EnergyLabel" type="Label" parent="Layout/VBox/BottomBar/EnergySide"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+text = "Energy  3 / 3"
+
+[node name="PilesLabel" type="Label" parent="Layout/VBox/BottomBar/EnergySide"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.68, 0.78, 1)
+text = "Draw 0   Discard 0"
+
+[node name="HandBox" type="HBoxContainer" parent="Layout/VBox/BottomBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ButtonSide" type="VBoxContainer" parent="Layout/VBox/BottomBar"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="EndTurnButton" type="Button" parent="Layout/VBox/BottomBar/ButtonSide"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "End Turn"
+
+[node name="FleeButton" type="Button" parent="Layout/VBox/BottomBar/ButtonSide"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Flee"
+
+[node name="Overlay" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
+
+[node name="Margin" type="MarginContainer" parent="Overlay/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="Overlay/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResultTitle" type="Label" parent="Overlay/Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "You died."
+horizontal_alignment = 1
+
+[node name="ResultBody" type="Label" parent="Overlay/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Overlay/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Return to Camp"

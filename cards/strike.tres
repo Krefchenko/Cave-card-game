@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/CardData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/icon_sword.svg" id="2_art"]
+
+[resource]
+script = ExtResource("1_script")
+id = "strike"
+title = "Strike"
+cost = 1
+kind = 0
+description = "Deal 6 damage."
+art = ExtResource("2_art")
+effects = [{
+"amount": 6,
+"type": "damage"
+}]
